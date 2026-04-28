@@ -36,13 +36,11 @@ export default function Sidebar({
       >
         {/* Logo mark */}
         <div style={{ marginTop: 16, marginBottom: 12 }}>
-          <div
-            className="flex items-center justify-center rounded-lg font-bold text-white select-none"
-            style={{ width: 36, height: 36, background: "var(--green-600)", fontSize: 18 }}
-            aria-label="TreeSyt"
-          >
-            T
-          </div>
+          <img
+            src="/logo-mark.svg"
+            alt="TreeSyt"
+            style={{ width: 36, height: 36, borderRadius: 8, display: "block" }}
+          />
         </div>
 
         {/* Nav items */}
@@ -58,20 +56,14 @@ export default function Sidebar({
                     width: 44,
                     height: 44,
                     borderRadius: 8,
-                    background: active ? "var(--green-25)" : "transparent",
+                    background: active ? "var(--green-50)" : "transparent",
                     color: active ? "var(--green-600)" : "var(--gray-500)",
+                    borderRight: active ? "4px solid var(--green-600)" : "4px solid transparent",
                   }}
                   onClick={onClose}
                   onMouseEnter={(e) => { if (!active) e.currentTarget.style.background = "var(--gray-100)"; }}
                   onMouseLeave={(e) => { if (!active) e.currentTarget.style.background = "transparent"; }}
                 >
-                  {active && (
-                    <span
-                      className="absolute left-0 top-2 bottom-2 rounded-r-full"
-                      style={{ width: 3, background: "var(--green-600)" }}
-                      aria-hidden="true"
-                    />
-                  )}
                   <Icon size={20} strokeWidth={1.8} />
                 </button>
               </TooltipTrigger>

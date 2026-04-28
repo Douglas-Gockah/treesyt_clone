@@ -1,9 +1,18 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const inter = localFont({
+  src: [
+    { path: '../public/fonts/Light.otf',    weight: '300', style: 'normal' },
+    { path: '../public/fonts/Regular.otf',  weight: '400', style: 'normal' },
+    { path: '../public/fonts/Medium.otf',   weight: '500', style: 'normal' },
+    { path: '../public/fonts/SemiBold.otf', weight: '600', style: 'normal' },
+    { path: '../public/fonts/Bold.otf',     weight: '700', style: 'normal' },
+  ],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'TreeSyt — Farmer Support',
@@ -34,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased">
         {children}
       </body>
